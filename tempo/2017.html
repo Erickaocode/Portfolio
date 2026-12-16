@@ -14,11 +14,11 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <link rel="stylesheet" href="tempo.css">
     <style>
-        /* ===== 2017: flat design, gradiente roxo/rosa, particles.js e barras de skill em % ===== */
+        /* ===== 2017: flat design, gradiente preto, particles.js e barras de skill em % ===== */
         :root {
-            --roxo: #6a3093;
-            --rosa: #e94e77;
-            --gradiente: linear-gradient(135deg, #6a3093 0%, #a044ff 50%, #e94e77 100%);
+            --roxo: #111111;
+            --rosa: #3a3a3a;
+            --gradiente: linear-gradient(135deg, #000000 0%, #161616 50%, #2e2e2e 100%);
             --escuro: #1e1e2f;
             --texto: #5f6377;
         }
@@ -150,7 +150,7 @@
 
         .servicos17 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
         .servico17 { text-align: center; padding: 40px 28px; border-radius: 6px; transition: box-shadow 0.3s, transform 0.3s; }
-        .servico17:hover { box-shadow: 0 20px 40px rgba(106, 48, 147, 0.12); transform: translateY(-6px); }
+        .servico17:hover { box-shadow: 0 20px 40px rgba(0, 0, 0, 0.14); transform: translateY(-6px); }
         .servico17 .icone {
             width: 84px; height: 84px;
             margin: 0 auto 22px;
@@ -207,7 +207,7 @@
             position: absolute; inset: 0;
             display: flex; flex-direction: column; align-items: center; justify-content: center;
             gap: 6px;
-            background: linear-gradient(135deg, rgba(106, 48, 147, 0.92), rgba(233, 78, 119, 0.92));
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.92), rgba(40, 40, 40, 0.92));
             color: #fff;
             text-align: center;
             padding: 20px;
@@ -262,7 +262,7 @@
             width: 48px; height: 48px; border-radius: 50%;
             display: flex; align-items: center; justify-content: center;
             background: var(--gradiente); color: #fff; font-size: 20px;
-            box-shadow: 0 8px 20px rgba(106, 48, 147, 0.4);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
             opacity: 0; visibility: hidden;
             transition: opacity 0.3s, visibility 0.3s;
         }
@@ -294,7 +294,7 @@
             .grid17 { grid-template-columns: 1fr; }
             .btn17.contorno { margin: 12px 0 0; }
             .cookies17 { left: 16px; right: 16px; max-width: none; }
-            .item17-overlay { opacity: 1; background: linear-gradient(180deg, transparent 40%, rgba(106, 48, 147, 0.92)); justify-content: flex-end; }
+            .item17-overlay { opacity: 1; background: linear-gradient(180deg, transparent 40%, rgba(0, 0, 0, 0.92)); justify-content: flex-end; }
         }
 
         @media (prefers-reduced-motion: reduce) {

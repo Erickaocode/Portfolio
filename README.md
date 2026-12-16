@@ -87,7 +87,7 @@ E se este site fosse de outra época? Cada versão foi construída do zero, com 
 | **2000** | Internet discada | Página feita no Bloco de Notas: "site em construção", contador de visitas e livro de visitas |
 | **2005** | Era do Flash | Tela de entrada animada, menus em pixel e galeria de miniaturas |
 | **2010** | Web 2.0 | Botões com brilho, slider "em jQuery", nuvem de tags e widget de tweets |
-| **2017** | Flat design | Gradientes vibrantes, cards limpos e banner de cookies |
+| **2017** | Flat design | Hero em gradiente preto com partículas, barras de skill em % e banner de cookies |
 | **2035** | O futuro | Interface em HUD com o assistente EKS AI respondendo perguntas sobre mim |
 
 ---
