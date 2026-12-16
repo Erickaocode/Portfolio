@@ -59,9 +59,10 @@ TextScramble.prototype.update = function () {
     if (!el) return;
 
     const frases = [
-        'Desenvolvedor Web', 'Web Developer',
-        'Engenheiro de Software', 'Software Engineer',
         'Engenheiro de IA', 'AI Engineer',
+        'Engenheiro de Software', 'Software Engineer',
+        'Automação com IA', 'AI Automation',
+        'Desenvolvedor Web', 'Web Developer',
         'Full Stack Developer',
         'Criador de Soluções Digitais', 'Digital Solutions Creator'
     ];

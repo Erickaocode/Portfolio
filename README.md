@@ -4,7 +4,7 @@
 
 # Erick Silva | Dev
 
-**Portfólio pessoal de desenvolvimento web**: projetos, skills, uma linha do tempo interativa e uma máquina do tempo que recria este site em cinco épocas da internet.
+**Portfólio de Engenheiro de IA e Software**: projetos, skills, uma linha do tempo interativa e uma máquina do tempo que recria este site em cinco épocas da internet.
 
 [![Site ao vivo](https://img.shields.io/badge/Ver_site_ao_vivo-2f81ff?style=for-the-badge&logo=googlechrome&logoColor=white)](https://erickaocode.github.io/Portfolio/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/erick-silva-8579002b0/)
