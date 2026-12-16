@@ -554,6 +554,11 @@ a { text-decoration: none; }
 .box-skills i {
     font-size: clamp(2.4rem, 6vw, 3.6rem);
     color: var(--color-destaque1);
+    /* mesma caixa dos logos, para os títulos ficarem alinhados na linha */
+    width: clamp(60px, 10vw, 100px);
+    height: clamp(60px, 10vw, 100px);
+    display: grid;
+    place-items: center;
 }
 
 .box-skills h3 { font-size: 1.1rem; }
@@ -1668,7 +1673,7 @@ a { text-decoration: none; }
     .conteudo-skills { grid-template-columns: repeat(2, 1fr); gap: 0.8rem; }
     .box-skills { min-height: 140px; padding: 1.2rem 0.8rem; }
     .box-skills img { width: 55px; height: 55px; }
-    .box-skills i { font-size: 2.2rem; }
+    .box-skills i { font-size: 2.2rem; width: 55px; height: 55px; }
 
     /* Portfolio */
     .portfolio { padding: 4rem 1.2rem 5rem; }
