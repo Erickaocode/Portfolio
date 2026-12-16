@@ -730,6 +730,60 @@ a { text-decoration: none; }
 .prev { left: 8px; }
 .next { right: 8px; }
 
+/* Controles do slider (criados pelo main.js quando há mais de uma imagem) */
+.slide-seta {
+    position: absolute;
+    top: 50%;
+    z-index: 3;
+    width: 42px; height: 42px;
+    display: grid; place-items: center;
+    padding: 0;
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 50%;
+    background: rgba(10,10,12,0.55);
+    backdrop-filter: blur(6px);
+    color: var(--color-white);
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(-50%) scale(0.9);
+    transition: opacity 0.3s ease, transform 0.3s ease, background 0.3s ease;
+}
+.slide-seta svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.slide-seta.prev { left: 14px; }
+.slide-seta.next { right: 14px; }
+.slide-seta:hover { background: rgba(10,10,12,0.8); }
+.imagens-case:hover .slide-seta,
+.slide-seta:focus-visible { opacity: 1; transform: translateY(-50%) scale(1); }
+.slide-seta:focus-visible,
+.slide-dots button:focus-visible { outline: 2px solid var(--color-white); outline-offset: 2px; }
+
+.slide-dots {
+    position: absolute;
+    left: 50%; bottom: 14px;
+    z-index: 3;
+    transform: translateX(-50%);
+    display: flex; gap: 6px;
+    padding: 6px 9px;
+    border-radius: 999px;
+    background: rgba(10,10,12,0.45);
+    backdrop-filter: blur(6px);
+}
+.slide-dots button {
+    width: 7px; height: 7px;
+    padding: 0;
+    border: none;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.45);
+    cursor: pointer;
+    transition: width 0.3s ease, background 0.3s ease;
+}
+.slide-dots button[aria-current="true"] { width: 20px; background: var(--color-white); }
+
+/* Em telas de toque não há hover: as setas ficam sempre visíveis */
+@media (hover: none) {
+    .slide-seta { opacity: 1; transform: translateY(-50%) scale(1); width: 36px; height: 36px; }
+}
+
 .textos-case {
     width: 50%;
     display: flex; align-items: center; justify-content: center;

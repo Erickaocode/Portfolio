@@ -187,22 +187,88 @@ scrambleOnVisible('scrambleContato');
 
 // ===== SLIDES =====
 (function () {
+    // Com mais de uma imagem, o card ganha setas, bolinhas e troca automática.
+    // A troca pausa com o mouse em cima, com o foco do teclado, fora da tela
+    // e para quem pediu menos movimento no sistema.
+    const INTERVALO = 4500;
+    const menosMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     document.querySelectorAll('.slide').forEach(slide => {
-        const images  = Array.from(slide.querySelectorAll('img'));
-        const prev    = slide.querySelector('.prev');
-        const next    = slide.querySelector('.next');
-        let current   = 0;
+        const images = Array.from(slide.querySelectorAll('img'));
+        if (images.length < 2) return;
+
+        const caixa = slide.closest('.imagens-case') || slide;
+        const nome  = (caixa.closest('[class^="case"]')?.querySelector('h1')?.textContent || 'projeto').trim();
+        let current = 0, timer = null, pausadoHover = false, visivel = false;
+
+        const criarBotao = (cls, rotulo, svg) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = `slide-seta ${cls}`;
+            b.setAttribute('aria-label', rotulo);
+            b.innerHTML = svg;
+            caixa.appendChild(b);
+            return b;
+        };
+        const prev = criarBotao('prev', `Imagem anterior de ${nome}`, '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>');
+        const next = criarBotao('next', `Próxima imagem de ${nome}`, '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>');
+
+        const dots = document.createElement('div');
+        dots.className = 'slide-dots';
+        const bolinhas = images.map((img, i) => {
+            const d = document.createElement('button');
+            d.type = 'button';
+            d.setAttribute('aria-label', `Ver imagem ${i + 1} de ${images.length}: ${img.alt}`);
+            d.addEventListener('click', () => { showSlide(i); reiniciar(); });
+            dots.appendChild(d);
+            return d;
+        });
+        caixa.appendChild(dots);
 
         function showSlide(index) {
-            images.forEach((img, i) => img.classList.toggle('active', i === index));
+            current = (index + images.length) % images.length;
+            images.forEach((img, i) => img.classList.toggle('active', i === current));
+            bolinhas.forEach((d, i) => d.setAttribute('aria-current', i === current ? 'true' : 'false'));
+        }
+        function parar() { clearInterval(timer); timer = null; }
+        function iniciar() {
+            parar();
+            if (menosMovimento || pausadoHover || !visivel) return;
+            timer = setInterval(() => showSlide(current + 1), INTERVALO);
+        }
+        function reiniciar() { iniciar(); }
+
+        prev.addEventListener('click', () => { showSlide(current - 1); reiniciar(); });
+        next.addEventListener('click', () => { showSlide(current + 1); reiniciar(); });
+
+        caixa.addEventListener('mouseenter', () => { pausadoHover = true; parar(); });
+        caixa.addEventListener('mouseleave', () => { pausadoHover = false; iniciar(); });
+        caixa.addEventListener('focusin',  () => { pausadoHover = true; parar(); });
+        caixa.addEventListener('focusout', () => { pausadoHover = false; iniciar(); });
+        caixa.addEventListener('keydown', e => {
+            if (e.key === 'ArrowLeft')  { showSlide(current - 1); e.preventDefault(); }
+            if (e.key === 'ArrowRight') { showSlide(current + 1); e.preventDefault(); }
+        });
+
+        // Arrastar com o dedo no celular
+        let toqueX = null;
+        caixa.addEventListener('touchstart', e => { toqueX = e.touches[0].clientX; }, { passive: true });
+        caixa.addEventListener('touchend', e => {
+            if (toqueX === null) return;
+            const dx = e.changedTouches[0].clientX - toqueX;
+            if (Math.abs(dx) > 40) { showSlide(current + (dx < 0 ? 1 : -1)); reiniciar(); }
+            toqueX = null;
+        });
+
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(([entry]) => { visivel = entry.isIntersecting; iniciar(); }, { threshold: 0.4 }).observe(caixa);
+        } else {
+            visivel = true;
         }
 
-        if (next) next.addEventListener('click', () => { current = (current + 1) % images.length; showSlide(current); });
-        if (prev) prev.addEventListener('click', () => { current = (current - 1 + images.length) % images.length; showSlide(current); });
-
+        caixa.classList.add('tem-slider');
         showSlide(0);
-        if (images.length < 2) return;
-        setInterval(() => { current = (current + 1) % images.length; showSlide(current); }, 3500);
+        iniciar();
     });
 })();
 
