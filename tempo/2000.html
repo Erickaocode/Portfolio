@@ -470,7 +470,8 @@
 
             function tocar() {
                 if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
-                if (ctx.state === 'suspended') ctx.resume();
+                // se Parar vier antes de o resume terminar, a promise rejeita: tudo bem
+                if (ctx.state === 'suspended') ctx.resume().catch(function () {});
                 var t = ctx.currentTime + 0.05;
                 melodia.forEach(function (n) {
                     var dur = n[1] * colcheia;
@@ -498,7 +499,7 @@
             document.getElementById('midiStop').addEventListener('click', function () {
                 clearTimeout(timer);
                 timer = null;
-                if (ctx) { ctx.close(); ctx = null; }
+                if (ctx) { ctx.close().catch(function () {}); ctx = null; }
             });
         })();
 
