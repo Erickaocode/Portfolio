@@ -1,5 +1,7 @@
 // ===== CLASSE COMPARTILHADA: EFEITO SCRAMBLE =====
 const SCRAMBLE_CHARS = '!<>-_\\/[]{}—=+*^?#0101';
+const ESCAPES_HTML = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
+const escaparHtml = (c) => c.replace(/[&<>"]/g, (m) => ESCAPES_HTML[m]);
 
 function TextScramble(node) {
     this.el = node;
@@ -34,14 +36,14 @@ TextScramble.prototype.update = function () {
         const item = this.queue[i];
         if (this.frame >= item.end) {
             complete++;
-            output += item.to;
+            output += escaparHtml(item.to);
         } else if (this.frame >= item.start) {
             if (!item.char || Math.random() < 0.3) {
                 item.char = SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
             }
-            output += '<span class="scramble-char">' + item.char + '</span>';
+            output += '<span class="scramble-char">' + escaparHtml(item.char) + '</span>';
         } else {
-            output += item.from;
+            output += escaparHtml(item.from);
         }
     }
     this.el.innerHTML = output;
