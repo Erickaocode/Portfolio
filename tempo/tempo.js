@@ -16,6 +16,21 @@
     ];
 
     const embutido = window.self !== window.top;
+
+    // ===== PROTEÇÃO CONTRA CLICKJACKING =====
+    // O GitHub Pages não deixa mandar X-Frame-Options nem frame-ancestors, então o
+    // site só aceita ser embutido por ele mesmo (as prévias da linha do tempo).
+    // Dentro de outro site, a página some e tenta abrir no lugar do outro.
+    if (embutido) {
+        let mesmoSite = false;
+        try { mesmoSite = window.top.location.origin === location.origin; } catch (e) { /* outro site */ }
+        if (!mesmoSite) {
+            document.documentElement.style.display = 'none';
+            try { window.top.location.href = location.href; } catch (e) { /* navegador barrou: fica escondida */ }
+            return;
+        }
+    }
+
     const reduzMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const eraAtual = document.body.dataset.era || 'hoje';
 
