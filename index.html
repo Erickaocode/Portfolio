@@ -4,6 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- CSP: o GitHub Pages não deixa mandar cabeçalhos, então vai por meta.
+         O hash libera só o script inline do <head>; se ele mudar, gere o hash de novo. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com/aos@2.3.1/dist/aos.js 'sha256-b2yFSPmOYFCtBYcO49yVatYkpuTnhrXKCf17psDdUow='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://unpkg.com; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: https://cdn.jsdelivr.net; connect-src https://formsubmit.co; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <title>Portfólio Erick│Dev</title>
     <meta name="description" content="Portfólio de Erick Silva, Engenheiro de IA e Software. Projetos, skills e contato.">
     <meta property="og:type" content="website">
