@@ -1,3 +1,13 @@
+// ===== ANIMAÇÕES AO ROLAR (AOS) =====
+// O CSS do AOS deixa os [data-aos] invisíveis até o script dele rodar. Se o CDN
+// cair ou o arquivo for barrado pela checagem de integridade, tira os atributos
+// para o conteúdo aparecer, só que sem animação.
+if (window.AOS) {
+    AOS.init({ once: true });
+} else {
+    document.querySelectorAll('[data-aos]').forEach(el => el.removeAttribute('data-aos'));
+}
+
 // ===== CLASSE COMPARTILHADA: EFEITO SCRAMBLE =====
 const SCRAMBLE_CHARS = '!<>-_\\/[]{}—=+*^?#0101';
 const ESCAPES_HTML = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
