@@ -286,9 +286,18 @@ scrambleOnVisible('scrambleContato');
     const label    = botao.querySelector('.btn-label');
     const icone    = botao.querySelector('i');
 
-    function setStatus(tipo, html) {
+    // recebe textos e elementos: o que a pessoa digitou nunca vira HTML
+    function setStatus(tipo, ...partes) {
         status.className = 'form-status' + (tipo ? ' ' + tipo : '');
-        status.innerHTML = html;
+        status.replaceChildren(...partes);
+    }
+
+    function criarLink(href, texto, externo) {
+        const a = document.createElement('a');
+        a.href = href;
+        a.textContent = texto;
+        if (externo) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+        return a;
     }
 
     function setLoading(loading) {
@@ -338,7 +347,7 @@ scrambleOnVisible('scrambleContato');
         }
 
         setLoading(true);
-        setStatus('', '');
+        setStatus('');
 
         try {
             const resposta = await fetch(ENDPOINT, {
@@ -362,9 +371,11 @@ scrambleOnVisible('scrambleContato');
             setStatus('sucesso', `Valeu, ${dados.nome.split(' ')[0]}! Sua mensagem chegou, logo te respondo. 🚀`);
         } catch (err) {
             setStatus('erro',
-                'Não consegui enviar agora. Você pode mandar por ' +
-                `<a href="${linkMailto(dados)}">e-mail</a> ou pelo ` +
-                '<a href="https://wa.me/5511994842434" target="_blank" rel="noopener noreferrer">WhatsApp</a>.'
+                'Não consegui enviar agora. Você pode mandar por ',
+                criarLink(linkMailto(dados), 'e-mail'),
+                ' ou pelo ',
+                criarLink('https://wa.me/5511994842434', 'WhatsApp', true),
+                '.'
             );
         } finally {
             setLoading(false);
